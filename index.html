@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alazir Studio</title>
+  <meta name="description" content="Jogos e apps simples e relaxantes, para curtir no seu ritmo.">
+  <link rel="icon" href="assets/icone-alazir-512.png" type="image/png">
+  <meta property="og:title" content="Alazir Studio">
+  <meta property="og:description" content="Jogos e apps simples e relaxantes, para curtir no seu ritmo.">
+  <meta property="og:image" content="https://alazir.github.io/assets/cabecalho-alazir.jpg">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://alazir.github.io/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #12141C;
+      --text: #ffffff;
+      --muted: rgba(255, 255, 255, 0.72);
+      --card: #1a1d28;
+      --accent: #5b8def;
+      --accent-hover: #7aa3f5;
+      --radius: 16px;
+      --max: 720px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero {
+      width: 100%;
+      max-height: 60vh;
+      overflow: hidden;
+      background: #0a0b10;
+    }
+
+    .hero img {
+      display: block;
+      width: 100%;
+      height: 60vh;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    main {
+      width: 100%;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3rem;
+      flex: 1;
+    }
+
+    .tagline {
+      font-size: clamp(1.15rem, 4vw, 1.5rem);
+      font-weight: 500;
+      text-align: center;
+      margin: 0.5rem 0 2.5rem;
+      color: var(--muted);
+      max-width: 28ch;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .section-title {
+      font-size: 1.125rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      margin-bottom: 1.25rem;
+    }
+
+    .apps {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .app-card {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+    }
+
+    .app-card-top {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .app-card img {
+      width: 72px;
+      height: 72px;
+      border-radius: 16px;
+      flex-shrink: 0;
+      background: #0e1018;
+    }
+
+    .app-card h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .app-card p {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 0.85rem 1.25rem;
+      border-radius: 12px;
+      background: var(--accent);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      text-align: center;
+      transition: background 0.2s ease;
+    }
+
+    .btn:hover,
+    .btn:focus-visible {
+      background: var(--accent-hover);
+    }
+
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 1.5rem 1.25rem 2rem;
+      text-align: center;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    footer p + p {
+      margin-top: 0.5rem;
+    }
+
+    footer a {
+      color: var(--accent-hover);
+      text-decoration: none;
+    }
+
+    footer a:hover,
+    footer a:focus-visible {
+      text-decoration: underline;
+    }
+
+    @media (min-width: 560px) {
+      .app-card {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .app-card-top {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .btn {
+        width: auto;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <img
+      src="assets/cabecalho-alazir.jpg"
+      alt="Alazir Studio"
+      width="1920"
+      height="1080"
+    >
+  </header>
+
+  <main>
+    <p class="tagline">Jogos e apps simples e relaxantes, para curtir no seu ritmo.</p>
+
+    <section aria-labelledby="apps-heading">
+      <h2 id="apps-heading" class="section-title">Nossos apps</h2>
+      <div class="apps">
+        <!-- Cartão de app: duplicar este bloco para novos lançamentos -->
+        <article class="app-card">
+          <div class="app-card-top">
+            <img src="assets/icone-alazir-512.png" alt="" width="72" height="72">
+            <div>
+              <h3>Block Puzzle: Relaxing</h3>
+              <p>Encaixe blocos, limpe linhas e relaxe.</p>
+            </div>
+          </div>
+          <a
+            class="btn"
+            href="https://play.google.com/store/apps/details?id=com.alazir.blockpuzzle"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Disponível no Google Play</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Alazir Studio</p>
+    <p>
+      <a href="https://alazir.github.io/block-puzzle-privacy/">Política de privacidade — Block Puzzle</a>
+    </p>
+    <p>
+      <a href="mailto:alazir@gmail.com">alazir@gmail.com</a>
+    </p>
+  </footer>
+</body>
+</html>
