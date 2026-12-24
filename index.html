@@ -102,13 +102,19 @@
       padding: 1.25rem;
     }
 
+    .app-card-header {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
     .app-card-top {
       display: flex;
       gap: 1rem;
       align-items: flex-start;
     }
 
-    .app-card img {
+    .app-icon {
       width: 72px;
       height: 72px;
       border-radius: 16px;
@@ -150,6 +156,36 @@
       box-shadow: 0 0 0 1px rgba(143, 160, 255, 0.45);
     }
 
+    .app-screenshots {
+      display: flex;
+      gap: 0.75rem;
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      scroll-behavior: smooth;
+      padding-bottom: 0.35rem;
+    }
+
+    .app-screenshots img {
+      height: 230px;
+      width: auto;
+      aspect-ratio: 9 / 16;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      cursor: zoom-in;
+      object-fit: cover;
+      scroll-snap-align: start;
+      background: var(--bg);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .app-screenshots img:hover,
+    .app-screenshots img:focus-visible {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+      outline: none;
+    }
+
     footer {
       background: var(--surface);
       border-top: 1px solid var(--border);
@@ -178,6 +214,15 @@
       text-decoration-color: var(--dot);
     }
 
+    #lightbox { position: relative; margin: auto; border: 0; padding: 0; background: transparent; max-width: min(96vw, 520px); }
+    #lightbox::backdrop { background: rgba(11, 16, 32, 0.9); }
+    #lightbox img { display: block; max-height: 88vh; width: auto; max-width: 96vw; border-radius: 12px; }
+    #lightbox button {
+      position: absolute; top: -0.4rem; right: -0.4rem; width: 2.25rem; height: 2.25rem;
+      border: 0; border-radius: 999px; background: var(--surface); color: var(--text);
+      font-size: 1.35rem; cursor: pointer; line-height: 1;
+    }
+
     @media (max-width: 559px) {
       main {
         padding-top: 1.25rem;
@@ -189,11 +234,6 @@
 
       .app-card {
         padding: 1rem;
-      }
-
-      .app-card img {
-        width: 64px;
-        height: 64px;
       }
     }
 
@@ -210,7 +250,7 @@
     }
 
     @media (min-width: 560px) {
-      .app-card {
+      .app-card-header {
         flex-direction: row;
         align-items: center;
         justify-content: space-between;
@@ -225,6 +265,10 @@
         width: auto;
         white-space: nowrap;
         flex-shrink: 0;
+      }
+
+      .app-screenshots img {
+        height: 270px;
       }
     }
   </style>
@@ -245,21 +289,57 @@
     <section aria-labelledby="apps-heading">
       <h2 id="apps-heading" class="section-title">Nossos apps</h2>
       <div class="apps">
-        <!-- Cartão de app: duplicar este bloco para novos lançamentos -->
         <article class="app-card">
-          <div class="app-card-top">
-            <img src="assets/block-puzzle-icon-512.png" alt="" width="72" height="72">
-            <div>
-              <h3>Block Puzzle: Relaxing</h3>
-              <p>Encaixe blocos, limpe linhas e relaxe.</p>
+          <div class="app-card-header">
+            <div class="app-card-top">
+              <img class="app-icon" src="assets/block-puzzle-icon-512.png" alt="Ícone do Block Puzzle: Relaxing" width="72" height="72">
+              <div>
+                <h3>Block Puzzle: Relaxing</h3>
+                <p>Encaixe blocos, limpe linhas e relaxe.</p>
+              </div>
             </div>
+            <a
+              class="btn"
+              href="https://play.google.com/store/apps/details?id=com.alazir.blockpuzzle"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Disponível no Google Play</a>
           </div>
-          <a
-            class="btn"
-            href="https://play.google.com/store/apps/details?id=com.alazir.blockpuzzle"
-            target="_blank"
-            rel="noopener noreferrer"
-          >Disponível no Google Play</a>
+          <div class="app-screenshots" aria-label="Capturas de tela do Block Puzzle: Relaxing">
+            <img src="assets/block-puzzle/01.png" alt="Block Puzzle screenshot 1: encaixe blocos e limpe linhas" width="1080" height="1920" loading="lazy" tabindex="0" role="button">
+            <img src="assets/block-puzzle/02.png" alt="Block Puzzle screenshot 2: níveis com criaturas" width="1080" height="1920" loading="lazy" tabindex="0" role="button">
+            <img src="assets/block-puzzle/03.png" alt="Block Puzzle screenshot 3: skins" width="1080" height="1920" loading="lazy" tabindex="0" role="button">
+            <img src="assets/block-puzzle/04.png" alt="Block Puzzle screenshot 4: missões diárias" width="1080" height="1920" loading="lazy" tabindex="0" role="button">
+            <img src="assets/block-puzzle/05.png" alt="Block Puzzle screenshot 5: recompensa diária" width="1080" height="1920" loading="lazy" tabindex="0" role="button">
+            <img src="assets/block-puzzle/06.png" alt="Block Puzzle screenshot 6: jogue offline" width="1080" height="1920" loading="lazy" tabindex="0" role="button">
+            <img src="assets/block-puzzle/07.png" alt="Block Puzzle screenshot 7: recorde de nível" width="1080" height="1920" loading="lazy" tabindex="0" role="button">
+          </div>
+        </article>
+
+        <article class="app-card">
+          <div class="app-card-header">
+            <div class="app-card-top">
+              <img class="app-icon" src="assets/arrow-escape-icon-512.png" alt="Ícone do Arrow Escape" width="72" height="72">
+              <div>
+                <h3>Arrow Escape</h3>
+                <p>Toque nas setas na ordem certa e limpe o tabuleiro. Puzzle de lógica relaxante nos modos Clássico e Labirinto.</p>
+              </div>
+            </div>
+            <a
+              class="btn"
+              href="https://play.google.com/store/apps/details?id=com.alazir.arrowescape"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Disponível no Google Play</a>
+          </div>
+          <div class="app-screenshots" aria-label="Capturas de tela do Arrow Escape">
+            <img src="assets/arrow-escape/01.png" alt="Arrow Escape screenshot 1: modos Clássico e Labirinto" width="1080" height="1920" loading="lazy" tabindex="0" role="button">
+            <img src="assets/arrow-escape/02.png" alt="Arrow Escape screenshot 2: labirintos em silhueta" width="1080" height="1920" loading="lazy" tabindex="0" role="button">
+            <img src="assets/arrow-escape/03.png" alt="Arrow Escape screenshot 3: zoom no labirinto" width="1080" height="1920" loading="lazy" tabindex="0" role="button">
+            <img src="assets/arrow-escape/04.png" alt="Arrow Escape screenshot 4: dica no labirinto" width="1080" height="1920" loading="lazy" tabindex="0" role="button">
+            <img src="assets/arrow-escape/05.png" alt="Arrow Escape screenshot 5: setas no modo Clássico" width="1080" height="1920" loading="lazy" tabindex="0" role="button">
+            <img src="assets/arrow-escape/06.png" alt="Arrow Escape screenshot 6: skins" width="1080" height="1920" loading="lazy" tabindex="0" role="button">
+          </div>
         </article>
       </div>
     </section>
@@ -274,5 +354,21 @@
       <a href="mailto:gustavo.siqueira.marques@gmail.com">gustavo.siqueira.marques@gmail.com</a>
     </p>
   </footer>
+
+  <dialog id="lightbox" aria-label="Imagem ampliada">
+    <button type="button" aria-label="Fechar">×</button>
+    <img alt="">
+  </dialog>
+  <script>
+    const lb = document.getElementById("lightbox");
+    const lbImg = lb.querySelector("img");
+    const openShot = (img) => { lbImg.src = img.src; lbImg.alt = img.alt; lb.showModal(); };
+    document.querySelectorAll(".app-screenshots img").forEach((img) => {
+      img.addEventListener("click", () => openShot(img));
+      img.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openShot(img); } });
+    });
+    lb.querySelector("button").addEventListener("click", () => lb.close());
+    lb.addEventListener("click", (e) => { if (e.target === lb) lb.close(); });
+  </script>
 </body>
 </html>
